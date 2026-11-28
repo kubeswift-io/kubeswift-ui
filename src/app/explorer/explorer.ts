@@ -16,6 +16,9 @@ import { SandboxPoolDrawer } from '../sandboxpool-drawer/sandboxpool-drawer';
 import { CreateSandbox } from '../create-sandbox/create-sandbox';
 import { CreateGuestClass } from '../create-guestclass/create-guestclass';
 import { CreateImage } from '../create-image/create-image';
+import { CreateImagePublish } from '../create-imagepublish/create-imagepublish';
+import { ImagePublishDrawer } from '../imagepublish-drawer/imagepublish-drawer';
+import type { PublishSource } from '../image-publish';
 import { CreateSeedProfile } from '../create-seedprofile/create-seedprofile';
 import { CreateKernel } from '../create-kernel/create-kernel';
 import { CreateGPUProfile } from '../create-gpuprofile/create-gpuprofile';
@@ -52,6 +55,7 @@ const DRAWER_KINDS = new Set([
   'swiftsnapshotschedules',
   'swiftguestpools',
   'swiftimages',
+  'swiftimagepublishes',
   'swiftkernels',
   'swiftsandboxes',
   'swiftsandboxpools',
@@ -94,10 +98,13 @@ const EDITABLE_FORM_KINDS = new Set([
   'swiftstoragelocations',
 ]);
 
+// A SwiftImagePublish is one-shot (its spec cannot change), so it has a
+// create form but is not in EDITABLE_FORM_KINDS: row Edit opens the YAML editor.
 const GUIDED_KINDS = new Set([
   'swiftsandboxes',
   'swiftguestclasses',
   'swiftimages',
+  'swiftimagepublishes',
   'swiftseedprofiles',
   'swiftkernels',
   'swiftgpuprofiles',
@@ -146,11 +153,13 @@ interface KindGroup {
     ScheduleDrawer,
     PoolDrawer,
     ImageDrawer,
+    ImagePublishDrawer,
     SandboxDrawer,
     SandboxPoolDrawer,
     CreateSandbox,
     CreateGuestClass,
     CreateImage,
+    CreateImagePublish,
     CreateSeedProfile,
     CreateKernel,
     CreateGPUProfile,
@@ -197,6 +206,7 @@ export class Explorer implements OnInit {
   readonly editorOpen = signal(false); // YAML editor (create/edit)
   readonly guidedCreateKind = signal(''); // key of the open guided-create wizard ('' = none)
   readonly guidedExisting = signal(''); // JSON of the object being edited ('' = create)
+  readonly publishSource = signal<PublishSource | null>(null); // Publish from a drawer
   readonly editorName = signal(''); // '' = create
   readonly editorNs = signal('');
   readonly actionError = signal<string | null>(null); // delete/apply denials, surfaced
@@ -434,11 +444,23 @@ export class Explorer implements OnInit {
   closeEditor(): void {
     this.editorOpen.set(false);
   }
+  // A drawer's Publish: open the Publish form with that source, in its namespace.
+  // It needs create on SwiftImagePublish, which the selected kind's CanI does
+  // not answer; a denial shows in the form's banner.
+  openPublish(src: PublishSource): void {
+    this.detail.set(null);
+    this.actionError.set(null);
+    this.publishSource.set(src);
+    this.guidedExisting.set('');
+    this.guidedCreateKind.set('swiftimagepublishes');
+  }
   closeGuidedCreate(): void {
+    this.publishSource.set(null);
     this.guidedCreateKind.set('');
     this.guidedExisting.set('');
   }
   async onGuidedCreated(): Promise<void> {
+    this.publishSource.set(null);
     this.guidedCreateKind.set('');
     this.guidedExisting.set('');
     await this.reload();

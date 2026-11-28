@@ -1,0 +1,83 @@
+<div class="backdrop" (click)="closed.emit()"></div>
+<aside class="drawer">
+  <header>
+    <mat-icon>publish</mat-icon>
+    <div class="title">
+      <span class="name">{{ name() }}</span>
+      <span class="sub">{{ namespace() }} · {{ cluster() }}</span>
+    </div>
+    <button class="icon" (click)="closed.emit()" title="Close"><mat-icon>close</mat-icon></button>
+  </header>
+
+  @if (error(); as e) {
+    <div class="banner error">
+      <mat-icon>error</mat-icon> <span>{{ e }}</span>
+    </div>
+  }
+
+  <section>
+    <h4>Publish</h4>
+    <dl class="kv">
+      <dt>Phase</dt>
+      <dd>{{ phase() }}{{ reason() ? ' · ' + reason() : '' }}</dd>
+      @if (message()) {
+        <dt>Detail</dt>
+        <dd>{{ message() }}</dd>
+      }
+      <dt>Source</dt>
+      <dd>{{ source() }}</dd>
+      @if (location()) {
+        <dt>Destination</dt>
+        <dd>{{ location() }}</dd>
+      }
+      @if (repository()) {
+        <dt>Repository</dt>
+        <dd>{{ repository() }}</dd>
+      }
+    </dl>
+  </section>
+
+  @if (reference() || digest()) {
+    <section>
+      <h4>Result</h4>
+      <dl class="kv">
+        @if (reference()) {
+          <dt>Reference</dt>
+          <dd>{{ reference() }}</dd>
+        }
+        @if (digest()) {
+          <dt>Digest</dt>
+          <dd>{{ digest() }}</dd>
+        }
+        <dt>Signed</dt>
+        <dd>{{ signed() ? 'yes' : 'no' }}</dd>
+        @if (size()) {
+          <dt>Disk size</dt>
+          <dd>{{ humanBytes(size()) }}</dd>
+        }
+        @if (transferred()) {
+          <dt>Transferred</dt>
+          <dd>{{ transferred() }}</dd>
+        }
+        @if (image()) {
+          <dt>SwiftImage</dt>
+          <dd>{{ image() }}</dd>
+        }
+      </dl>
+    </section>
+  }
+
+  @if (started()) {
+    <section>
+      <h4>Timing</h4>
+      <dl class="kv">
+        <dt>Started</dt>
+        <dd>{{ started() }}</dd>
+        @if (completed()) {
+          <dt>Completed</dt>
+          <dd>{{ completed() }}</dd>
+        }
+      </dl>
+    </section>
+  }
+</aside>

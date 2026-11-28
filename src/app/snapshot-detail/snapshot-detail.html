@@ -17,6 +17,14 @@
 
   <div class="actions">
     <button class="primary" (click)="openRestore()"><mat-icon>restore</mat-icon> Restore</button>
+    <button
+      class="ghost"
+      [disabled]="!!publishBlocked()"
+      [title]="publishBlocked() || 'Publish this snapshot\'s disk as a golden image'"
+      (click)="openPublish()"
+    >
+      <mat-icon>publish</mat-icon> Publish
+    </button>
     <button class="ghost danger" [disabled]="busy()" (click)="del()">
       <mat-icon>delete</mat-icon> Delete
     </button>

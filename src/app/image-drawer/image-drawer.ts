@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, input, output, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { GatewayService } from '../gateway.service';
+import type { PublishSource } from '../image-publish';
 
 interface RawImage {
   spec?: {
@@ -69,6 +70,8 @@ export class ImageDrawer implements OnInit {
   readonly namespace = input.required<string>();
   readonly name = input.required<string>();
   readonly closed = output<void>();
+  /** Publish this image as a golden image elsewhere (opens the Publish form). */
+  readonly publish = output<PublishSource>();
 
   readonly source = signal('');
   readonly format = signal('');
@@ -98,6 +101,10 @@ export class ImageDrawer implements OnInit {
     } catch (e) {
       this.error.set(e instanceof Error ? e.message : String(e));
     }
+  }
+
+  openPublish(): void {
+    this.publish.emit({ kind: 'image', name: this.name(), namespace: this.namespace() });
   }
 
   humanBytes(b: number): string {

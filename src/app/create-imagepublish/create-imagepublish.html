@@ -1,0 +1,260 @@
+<app-form-shell
+  [title]="isEdit() ? 'Image publish' : 'Publish a golden image'"
+  sub="a SwiftImagePublish: one-shot, cannot be changed once created"
+  [clusters]="clusters()"
+  [cluster]="cluster()"
+  [edit]="isEdit()"
+  [view]="view()"
+  [yaml]="yamlText()"
+  [error]="error()"
+  [canWrite]="canWrite()"
+  [busy]="busy()"
+  [canSave]="canSave()"
+  saveLabel="Publish"
+  (clusterChange)="selectCluster($event)"
+  (viewChange)="setView($event)"
+  (yamlChange)="yamlText.set($event)"
+  (save)="save()"
+  (close)="closed.emit()"
+>
+  <div class="row2">
+    <label class="field">
+      <span>Namespace</span>
+      <select [value]="namespace()" (change)="selectNamespace($any($event.target).value)">
+        @for (ns of namespaces(); track ns) {
+          <option [value]="ns">{{ ns }}</option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      <span>Request name *</span>
+      <input
+        placeholder="noble-golden-v1"
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+      />
+    </label>
+  </div>
+
+  <h4>Source</h4>
+  <div class="seg">
+    <button [class.on]="srcKind() === 'snapshot'" (click)="selectSrcKind('snapshot')">
+      Snapshot
+    </button>
+    <button [class.on]="srcKind() === 'guest'" (click)="selectSrcKind('guest')">
+      Stopped guest
+    </button>
+    <button [class.on]="srcKind() === 'image'" (click)="selectSrcKind('image')">Image</button>
+  </div>
+  <label class="field">
+    <span>
+      @switch (srcKind()) {
+        @case ('snapshot') {
+          SwiftSnapshot *
+        }
+        @case ('guest') {
+          SwiftGuest *
+        }
+        @default {
+          SwiftImage *
+        }
+      }
+    </span>
+    <input
+      list="publish-source-names"
+      [value]="srcName()"
+      (input)="srcName.set($any($event.target).value)"
+    />
+    <datalist id="publish-source-names">
+      @for (n of srcNames(); track n) {
+        <option [value]="n"></option>
+      }
+    </datalist>
+  </label>
+  @if (srcListError()) {
+    <p class="hint warn">Could not list them: {{ srcListError() }}</p>
+  }
+  <p class="hint">
+    @switch (srcKind()) {
+      @case ('snapshot') {
+        A Ready csi-volume-snapshot snapshot (its root disk is read through a temporary PVC) or a
+        full-state oci snapshot (its disk artifact is copied registry to registry).
+      }
+      @case ('guest') {
+        A disk-boot guest's root disk, read in place. The request waits until the guest is Stopped
+        and keeps it from starting until the disk is read.
+      }
+      @default {
+        A Ready SwiftImage: copied from its digest when it was pulled by digest, else read from its
+        prepared disk.
+      }
+    }
+  </p>
+
+  <h4>Destination</h4>
+  <div class="seg">
+    <button [class.on]="dest() === 'location'" (click)="dest.set('location')">
+      Storage location
+    </button>
+    <button [class.on]="dest() === 'explicit'" (click)="dest.set('explicit')">Repository</button>
+  </div>
+
+  @if (dest() === 'location') {
+    <div class="row2">
+      <label class="field">
+        <span>Location</span>
+        <select [value]="locationKey()" (change)="locationKey.set($any($event.target).value)">
+          <option value="">
+            Default{{
+              defaultResolution().location ? ' (' + defaultResolution().location!.name + ')' : ''
+            }}
+          </option>
+          @for (l of offeredLocations(); track l.kind + l.namespace + l.name) {
+            <option [value]="l.kind + '/' + l.name">
+              {{ l.name }} ({{
+                l.kind === 'SwiftClusterStorageLocation' ? 'cluster' : 'namespace'
+              }})
+            </option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        <span>Image *</span>
+        <input
+          placeholder="ubuntu-noble"
+          [value]="image()"
+          (input)="image.set($any($event.target).value)"
+        />
+      </label>
+    </div>
+    @if (!locationKey() && defaultResolution().problem) {
+      <p class="hint warn">{{ defaultResolution().problem }}</p>
+    }
+    @if (locations().error) {
+      <p class="hint warn">Could not list storage locations: {{ locations().error }}</p>
+    }
+    <p class="hint">
+      The location supplies the registry, credentials, CA and signing key. The image is signed when
+      the location has a signing key.
+    </p>
+  } @else {
+    <label class="field">
+      <span>Repository *</span>
+      <input
+        placeholder="registry.example.com/team/images/ubuntu-noble"
+        [value]="repository()"
+        (input)="repository.set($any($event.target).value)"
+      />
+    </label>
+    <div class="row2">
+      <app-secret-field
+        label="Credentials Secret (optional)"
+        placeholder="(anonymous)"
+        [value]="credentials()"
+        [secrets]="secrets()"
+        (valueChange)="credentials.set($event)"
+      />
+      <app-secret-field
+        label="Signing key Secret (optional)"
+        placeholder="(unsigned)"
+        kind="any"
+        [value]="signingKey()"
+        [secrets]="secrets()"
+        (valueChange)="signingKey.set($event)"
+      />
+    </div>
+    <app-secret-field
+      label="Verify key Secret (optional)"
+      placeholder="(none recorded)"
+      kind="any"
+      [value]="verifyKey()"
+      [secrets]="secrets()"
+      (valueChange)="verifyKey.set($event)"
+    />
+    <p class="hint">
+      The signing key Secret holds <code>cosign.key</code> and <code>cosign.password</code>; the
+      verify key (<code>cosign.pub</code>) is what a created SwiftImage checks on pull.
+    </p>
+    <label class="field">
+      <span>CA bundle (optional, PEM)</span>
+      <textarea
+        rows="3"
+        [value]="caBundle()"
+        (input)="caBundle.set($any($event.target).value)"
+      ></textarea>
+    </label>
+    <label class="check">
+      <input
+        type="checkbox"
+        [checked]="insecure()"
+        (change)="insecure.set($any($event.target).checked)"
+      />
+      <span>Insecure registry (plaintext HTTP — test only)</span>
+    </label>
+  }
+
+  <div class="row2">
+    <label class="field">
+      <span>Tag *</span>
+      <input placeholder="v1" [value]="tag()" (input)="tag.set($any($event.target).value)" />
+    </label>
+    <label class="check">
+      <input
+        type="checkbox"
+        [checked]="overwriteTag()"
+        (change)="overwriteTag.set($any($event.target).checked)"
+      />
+      <span>Move the tag if it exists</span>
+    </label>
+  </div>
+  @if (target()) {
+    <p class="hint">
+      Pushes <code>{{ target() }}</code>
+    </p>
+  }
+  @if (!overwriteTag()) {
+    <p class="hint">A tag that already exists fails the request (TagInUse) rather than moving.</p>
+  }
+
+  <h4>Options</h4>
+  <label class="check">
+    <input
+      type="checkbox"
+      [checked]="createImage()"
+      (change)="toggleCreateImage($any($event.target).checked)"
+    />
+    <span>Create a SwiftImage pinned to the pushed digest</span>
+  </label>
+  @if (createImage()) {
+    <label class="field">
+      <span>SwiftImage name *</span>
+      <input [value]="createImageName()" (input)="createImageName.set($any($event.target).value)" />
+    </label>
+  }
+  <div class="row2">
+    <label class="field">
+      <span>OS type</span>
+      <select [value]="osType()" (change)="osType.set($any($event.target).value)">
+        <option value="">from the source</option>
+        <option value="linux">linux</option>
+        <option value="windows">windows</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Storage class (optional)</span>
+      <input
+        placeholder="(the snapshot's)"
+        [value]="storageClass()"
+        (input)="storageClass.set($any($event.target).value)"
+      />
+    </label>
+  </div>
+  <p class="hint">
+    The storage class is for the temporary PVC a csi-volume-snapshot source is read through.
+    Deleting the request later keeps the published image.
+  </p>
+
+  @if (problem()) {
+    <p class="hint warn">{{ problem() }}</p>
+  }
+</app-form-shell>
