@@ -15,6 +15,19 @@
     </div>
   }
 
+  <div class="actions">
+    <button
+      class="ghost"
+      [disabled]="phase() !== 'Ready'"
+      [title]="
+        phase() === 'Ready' ? 'Publish this image to a registry' : 'The image is not Ready yet'
+      "
+      (click)="openPublish()"
+    >
+      <mat-icon>publish</mat-icon> Publish
+    </button>
+  </div>
+
   <section>
     <h4>Image</h4>
     <dl class="kv">

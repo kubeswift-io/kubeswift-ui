@@ -140,6 +140,7 @@
           [name]="d.name"
           (closed)="closeDetail()"
           (changed)="onDrawerChanged()"
+          (publish)="openPublish($event)"
         />
       }
       @case ('swiftsnapshotschedules') {
@@ -171,6 +172,15 @@
       }
       @case ('swiftimages') {
         <app-image-drawer
+          [cluster]="selectedCluster()"
+          [namespace]="d.namespace"
+          [name]="d.name"
+          (closed)="closeDetail()"
+          (publish)="openPublish($event)"
+        />
+      }
+      @case ('swiftimagepublishes') {
+        <app-imagepublish-drawer
           [cluster]="selectedCluster()"
           [namespace]="d.namespace"
           [name]="d.name"
@@ -229,6 +239,17 @@
         [initialNamespace]="selectedNamespace()"
         [existing]="guidedExisting()"
         [canWrite]="guidedExisting() ? perms().update : perms().create"
+        (saved)="onGuidedCreated()"
+        (closed)="closeGuidedCreate()"
+      />
+    }
+    @case ('swiftimagepublishes') {
+      <app-create-imagepublish
+        [clusters]="clusters()"
+        [initialCluster]="selectedCluster()"
+        [initialNamespace]="publishSource()?.namespace || selectedNamespace()"
+        [initialSource]="publishSource()"
+        [canWrite]="publishSource() ? true : perms().create"
         (saved)="onGuidedCreated()"
         (closed)="closeGuidedCreate()"
       />

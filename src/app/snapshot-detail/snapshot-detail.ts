@@ -2,6 +2,7 @@ import { Component, OnInit, inject, input, output, signal } from '@angular/core'
 import { MatIconModule } from '@angular/material/icon';
 import { GatewayService } from '../gateway.service';
 import { RestoreDialog } from '../restore-dialog/restore-dialog';
+import { PublishSource, snapshotPublishable } from '../image-publish';
 
 interface RawSnapshot {
   spec?: {
@@ -54,6 +55,8 @@ export class SnapshotDetail implements OnInit {
   readonly name = input.required<string>();
   readonly closed = output<void>();
   readonly changed = output<void>();
+  /** Publish this snapshot's disk as a golden image (opens the Publish form). */
+  readonly publish = output<PublishSource>();
 
   readonly guest = signal('');
   readonly backend = signal('');
@@ -110,6 +113,14 @@ export class SnapshotDetail implements OnInit {
     } catch (e) {
       this.error.set(this.msg(e));
     }
+  }
+
+  /** publishBlocked is why Publish is off for this snapshot, or ''. */
+  publishBlocked(): string {
+    return snapshotPublishable(this.backend(), this.phase(), this.ociDisk());
+  }
+  openPublish(): void {
+    this.publish.emit({ kind: 'snapshot', name: this.name(), namespace: this.namespace() });
   }
 
   openRestore(): void {
