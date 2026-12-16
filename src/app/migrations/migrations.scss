@@ -27,7 +27,7 @@
       background: var(--mat-sys-error);
     }
     &.on .dot {
-      background: var(--status-success);
+      background: var(--ok);
     }
   }
   .count {
@@ -50,9 +50,8 @@
     color: var(--mat-sys-on-error-container);
   }
   &.warn {
-    background: var(--mat-sys-surface-container-high);
-    color: var(--mat-sys-on-surface);
-    border: 1px solid var(--mat-sys-outline-variant);
+    background: var(--mat-sys-tertiary-container);
+    color: var(--mat-sys-on-tertiary-container);
   }
   mat-icon {
     flex: none;
@@ -76,8 +75,8 @@
     border-radius: 12px;
     font-size: 12px;
     font-weight: 500;
-    background: var(--phase-bg, var(--status-neutral-bg));
-    color: var(--phase-fg, var(--status-neutral));
+    background: var(--phase-bg, var(--raised));
+    color: var(--phase-fg, var(--idle));
   }
 }
 

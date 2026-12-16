@@ -26,50 +26,51 @@ html {
   );
 
   // ---- Material system colours -> KubeSwift tokens ----
-  // Primary: azure on light, teal on dark (the brand accent).
+  // Primary: azure in both themes, the light step on dark.
   --mat-sys-primary: var(--accent);
-  --mat-sys-on-primary: var(--on-accent-fill);
-  --mat-sys-primary-container: var(--tint-blue);
+  --mat-sys-on-primary: var(--on-accent);
+  --mat-sys-primary-container: var(--accent-soft);
   --mat-sys-on-primary-container: var(--ink);
-  --mat-sys-inverse-primary: var(--teal);
+  --mat-sys-inverse-primary: var(--azure-light);
   --mat-sys-surface-tint: var(--accent);
 
-  // Secondary: neutral blue-grey, for chips and quiet fills.
+  // Secondary: neutral slate, for chips and quiet fills.
   --mat-sys-secondary: var(--sub);
   --mat-sys-on-secondary: var(--surface);
-  --mat-sys-secondary-container: var(--status-neutral-bg);
+  --mat-sys-secondary-container: var(--raised);
   --mat-sys-on-secondary-container: var(--ink);
 
-  // Tertiary: teal, readable as text in both themes.
-  --mat-sys-tertiary: var(--teal-text);
-  --mat-sys-on-tertiary: var(--on-accent-fill);
-  --mat-sys-tertiary-container: var(--tint-teal);
+  // Tertiary: the warning tone. The console uses it only for warning banners,
+  // and teal means work under way, so it is not an accent here.
+  --mat-sys-tertiary: var(--warn);
+  --mat-sys-on-tertiary: var(--on-accent);
+  --mat-sys-tertiary-container: var(--warn-bg);
   --mat-sys-on-tertiary-container: var(--ink);
 
-  --mat-sys-error: var(--status-danger);
-  --mat-sys-on-error: var(--on-accent-fill);
-  --mat-sys-error-container: var(--status-danger-bg);
-  --mat-sys-on-error-container: var(--status-danger);
+  --mat-sys-error: var(--danger);
+  --mat-sys-on-error: var(--on-accent);
+  --mat-sys-error-container: var(--danger-bg);
+  --mat-sys-on-error-container: var(--danger);
 
-  // Surfaces: the page is mist (light) or navy (dark); cards and bars sit on
-  // surface; raised and selected areas step up through the neutral fills.
+  // Surfaces: the page is bg, cards and bars sit on surface, and raised and
+  // selected areas step up through the neutral fills.
   --mat-sys-background: var(--bg);
   --mat-sys-on-background: var(--ink);
   --mat-sys-surface: var(--bg);
   --mat-sys-on-surface: var(--ink);
-  --mat-sys-surface-variant: var(--status-neutral-bg);
+  --mat-sys-surface-variant: var(--raised);
   --mat-sys-on-surface-variant: var(--sub);
   --mat-sys-surface-dim: var(--bg);
   --mat-sys-surface-bright: var(--surface);
   --mat-sys-surface-container-lowest: var(--bg);
   --mat-sys-surface-container-low: var(--surface);
   --mat-sys-surface-container: var(--surface);
-  --mat-sys-surface-container-high: var(--status-neutral-bg);
-  --mat-sys-surface-container-highest: var(--rule);
+  --mat-sys-surface-container-high: var(--raised);
+  --mat-sys-surface-container-highest: var(--line);
 
-  // Input borders need 3:1, so they use muted; dividers use rule.
-  --mat-sys-outline: var(--muted);
-  --mat-sys-outline-variant: var(--rule);
+  // Input borders need 3:1, so they use line-strong; dividers use line.
+  --mat-sys-outline: var(--line-strong);
+  --mat-sys-outline-variant: var(--line);
 
   // Mono for kind names, YAML, logs and commands.
   --mat-sys-typeface-mono: var(--font-mono);
@@ -91,7 +92,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--accent-line);
   outline-offset: 2px;
 }
 
@@ -100,16 +101,16 @@ body {
 // docs/status.md). Components keep their own chip shape and read the colours
 // through --phase-fg / --phase-bg, so the mapping lives only here.
 [data-phase] {
-  --phase-fg: var(--status-neutral);
-  --phase-bg: var(--status-neutral-bg);
+  --phase-fg: var(--idle);
+  --phase-bg: var(--raised);
 }
 [data-phase='Running'],
 [data-phase='Ready'],
 [data-phase='Completed'],
 [data-phase='Attached'],
 [data-phase='Active'] {
-  --phase-fg: var(--status-success);
-  --phase-bg: var(--status-success-bg);
+  --phase-fg: var(--ok);
+  --phase-bg: var(--ok-bg);
 }
 [data-phase='Importing'],
 [data-phase='Validating'],
@@ -128,17 +129,17 @@ body {
 [data-phase='Attaching'],
 [data-phase='Detaching'],
 [data-phase='Discovering'] {
-  --phase-fg: var(--status-info);
-  --phase-bg: var(--status-info-bg);
+  --phase-fg: var(--info);
+  --phase-bg: var(--info-bg);
 }
 [data-phase='Pending'],
 [data-phase='Scheduling'],
 [data-phase='Degraded'] {
-  --phase-fg: var(--status-warning);
-  --phase-bg: var(--status-warning-bg);
+  --phase-fg: var(--warn);
+  --phase-bg: var(--warn-bg);
 }
 [data-phase='Failed'],
 [data-phase='Error'] {
-  --phase-fg: var(--status-danger);
-  --phase-bg: var(--status-danger-bg);
+  --phase-fg: var(--danger);
+  --phase-bg: var(--danger-bg);
 }

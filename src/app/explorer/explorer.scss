@@ -126,9 +126,8 @@
     color: var(--mat-sys-on-error-container);
   }
   &.warn {
-    background: var(--mat-sys-surface-container-high);
-    color: var(--mat-sys-on-surface);
-    border: 1px solid var(--mat-sys-outline-variant);
+    background: var(--mat-sys-tertiary-container);
+    color: var(--mat-sys-on-tertiary-container);
   }
   mat-icon {
     flex: none;
@@ -182,13 +181,13 @@
     margin-right: 6px;
     vertical-align: middle;
     &.green {
-      background: var(--status-success);
+      background: var(--ok);
     }
     &.amber {
-      background: var(--status-warning);
+      background: var(--warn);
     }
     &.red {
-      background: var(--status-danger);
+      background: var(--danger);
     }
   }
   th.acts,

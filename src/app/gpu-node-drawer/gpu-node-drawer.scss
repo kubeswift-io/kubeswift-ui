@@ -99,8 +99,8 @@
   background: var(--mat-sys-surface-container-high);
   color: var(--mat-sys-on-surface-variant);
   &.ok {
-    background: var(--status-success-bg);
-    color: var(--status-success);
+    background: var(--ok-bg);
+    color: var(--ok);
   }
 }
 

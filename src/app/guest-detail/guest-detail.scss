@@ -177,8 +177,8 @@
     border-radius: 12px;
     font-size: 12px;
     font-weight: 500;
-    background: var(--phase-bg, var(--status-neutral-bg));
-    color: var(--phase-fg, var(--status-neutral));
+    background: var(--phase-bg, var(--raised));
+    color: var(--phase-fg, var(--idle));
   }
 
   .conds {
@@ -197,10 +197,10 @@
       vertical-align: top;
     }
     .st.t {
-      color: var(--status-success);
+      color: var(--ok);
     }
     .st.f {
-      color: var(--status-danger);
+      color: var(--danger);
     }
     .msg td {
       color: var(--mat-sys-on-surface-variant);
@@ -268,7 +268,7 @@
     border-radius: 50%;
     background: var(--mat-sys-outline);
     &.ok {
-      background: var(--status-success);
+      background: var(--ok);
     }
   }
 }

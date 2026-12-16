@@ -6,8 +6,8 @@ import { Component, computed, input } from '@angular/core';
  * a fixed viewBox, stretched by the container width.
  *
  * Each sparkline is one series named by its own label, so every line uses the
- * same colour, the design system's accent (azure on light, teal on dark;
- * 11.4:1 and 8.7:1 on the card). Status colours are reserved for state and are
+ * same colour, the design system's accent (azure, with a lighter step on dark;
+ * 8.7:1 and 8.3:1 on the card). Status colours are reserved for state and are
  * never used for a series. The colour is bound as a style so CSS variables
  * resolve in every browser.
  */

@@ -23,17 +23,17 @@
     .logo {
       width: 26px;
       height: 26px;
-      color: var(--brand-ink);
+      color: var(--accent);
     }
   }
   .wordmark {
     font-size: 19px;
     font-weight: 400;
     letter-spacing: -0.02em;
-    color: var(--brand-ink);
+    color: var(--ink);
     .swift {
       font-weight: 700;
-      color: var(--brand-swift);
+      color: var(--accent);
     }
   }
   .nav {
@@ -112,7 +112,7 @@
   text-align: center;
 
   .logo {
-    color: var(--brand-ink);
+    color: var(--accent);
     width: 64px;
     height: 64px;
   }
@@ -121,10 +121,10 @@
     font-size: 32px;
     font-weight: 400;
     letter-spacing: -0.02em;
-    color: var(--brand-ink);
+    color: var(--ink);
     .swift {
       font-weight: 700;
-      color: var(--brand-swift);
+      color: var(--accent);
     }
   }
   p {

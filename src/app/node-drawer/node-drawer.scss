@@ -73,13 +73,13 @@
   border-radius: 50%;
   flex: none;
   &.green {
-    background: var(--status-success);
+    background: var(--ok);
   }
   &.amber {
-    background: var(--status-warning);
+    background: var(--warn);
   }
   &.red {
-    background: var(--status-danger);
+    background: var(--danger);
   }
 }
 
