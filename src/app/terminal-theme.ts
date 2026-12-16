@@ -11,11 +11,11 @@ export function terminalTheme(el: Element): ITheme {
   const css = getComputedStyle(el);
   const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
   return {
-    background: v('--code-bg', '#080D22'),
-    foreground: v('--code-ink', '#C9D2E8'),
-    cursor: v('--teal', '#1ED7C9'),
-    cursorAccent: v('--code-bg', '#080D22'),
-    selectionBackground: 'rgba(30, 215, 201, 0.25)',
+    background: v('--code', '#04060D'),
+    foreground: v('--code-ink', '#F3F4F7'),
+    cursor: v('--signal', '#DCE351'),
+    cursorAccent: v('--code', '#04060D'),
+    selectionBackground: 'rgba(220, 227, 81, 0.25)',
   };
 }
 

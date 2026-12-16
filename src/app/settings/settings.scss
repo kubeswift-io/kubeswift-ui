@@ -23,8 +23,8 @@
   padding: 2px 8px;
   border: 1px solid var(--mat-sys-outline-variant);
   &.ok {
-    background: var(--mat-sys-primary-container);
-    color: var(--mat-sys-on-primary-container);
+    background: var(--ok-bg);
+    color: var(--ok);
   }
   &.bad {
     background: var(--mat-sys-error-container);
@@ -48,7 +48,7 @@
 }
 
 .ok {
-  color: var(--mat-sys-primary);
+  color: var(--ok);
 }
 
 code {

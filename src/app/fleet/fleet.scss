@@ -31,13 +31,13 @@
       background: var(--mat-sys-error);
     }
     &.on .dot {
-      background: var(--status-success);
+      background: var(--ok);
     }
     // Amber, not green and not red: the fleet answered, but not all of it.
     // Distinct on purpose — a partial answer rendering as "live" is what made
     // an unreachable cluster look like an empty one.
     &.degraded .dot {
-      background: var(--status-warning);
+      background: var(--warn);
     }
   }
   .count {
@@ -67,9 +67,8 @@
     color: var(--mat-sys-on-error-container);
   }
   &.warn {
-    background: var(--mat-sys-surface-container-high);
-    color: var(--mat-sys-on-surface);
-    border: 1px solid var(--mat-sys-outline-variant);
+    background: var(--mat-sys-tertiary-container);
+    color: var(--mat-sys-on-tertiary-container);
   }
   mat-icon {
     flex: none;
@@ -117,7 +116,7 @@
       background: var(--mat-sys-error);
       flex: none;
       &.ok {
-        background: var(--status-success);
+        background: var(--ok);
       }
     }
     .meta {
@@ -157,8 +156,8 @@
     border-radius: 12px;
     font-size: 12px;
     font-weight: 500;
-    background: var(--phase-bg, var(--status-neutral-bg));
-    color: var(--phase-fg, var(--status-neutral));
+    background: var(--phase-bg, var(--raised));
+    color: var(--phase-fg, var(--idle));
   }
 }
 

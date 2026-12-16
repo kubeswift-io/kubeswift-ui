@@ -16,7 +16,7 @@
   z-index: 31;
   display: flex;
   flex-direction: column;
-  background: var(--code-bg);
+  background: var(--code);
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
@@ -40,17 +40,17 @@
       font-size: 11px;
       padding: 1px 8px;
       border-radius: 10px;
-      background: var(--status-neutral-bg);
-      color: var(--status-neutral);
+      background: var(--raised);
+      color: var(--idle);
       text-transform: lowercase;
     }
     .status.open {
-      background: var(--status-success-bg);
-      color: var(--status-success);
+      background: var(--ok-bg);
+      color: var(--ok);
     }
     .status.closed {
-      background: var(--status-danger-bg);
-      color: var(--status-danger);
+      background: var(--danger-bg);
+      color: var(--danger);
     }
     button {
       color: var(--sub);

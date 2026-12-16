@@ -4,9 +4,9 @@ import { terminalTheme } from './terminal-theme';
 describe('terminalTheme', () => {
   it('reads the colours from the design tokens on the element', () => {
     const el = document.createElement('div');
-    el.style.setProperty('--code-bg', '#000001');
+    el.style.setProperty('--code', '#000001');
     el.style.setProperty('--code-ink', '#000002');
-    el.style.setProperty('--teal', '#000003');
+    el.style.setProperty('--signal', '#000003');
     document.body.appendChild(el);
     const t = terminalTheme(el);
     expect(t.background).toBe('#000001');
@@ -19,8 +19,8 @@ describe('terminalTheme', () => {
     const el = document.createElement('div');
     document.body.appendChild(el);
     const t = terminalTheme(el);
-    expect(t.background).toBe('#080D22');
-    expect(t.foreground).toBe('#C9D2E8');
+    expect(t.background).toBe('#04060D');
+    expect(t.foreground).toBe('#F3F4F7');
     el.remove();
   });
 });

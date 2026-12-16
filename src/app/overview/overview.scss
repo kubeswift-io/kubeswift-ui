@@ -58,7 +58,7 @@
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     &.ok {
-      color: var(--mat-sys-primary);
+      color: var(--ok);
     }
     &.bad {
       color: var(--mat-sys-error);

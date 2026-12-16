@@ -140,8 +140,8 @@
   border-radius: 12px;
   font-size: 13px;
   font-weight: 500;
-  background: var(--phase-bg, var(--status-neutral-bg));
-  color: var(--phase-fg, var(--status-neutral));
+  background: var(--phase-bg, var(--raised));
+  color: var(--phase-fg, var(--idle));
 }
 
 .kv {
