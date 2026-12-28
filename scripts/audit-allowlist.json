@@ -2,11 +2,18 @@
   "_comment": "Advisories the audit gate tolerates. Each entry needs a reason and a review date. Remove an entry as soon as a fixed version is installable; scripts/audit-gate.mjs warns when an entry no longer matches anything.",
   "advisories": [
     {
-      "id": "GHSA-fc5q-39xc-vjpf",
-      "package": "picomatch",
-      "reason": "ReDoS through single-branch repeated extglobs. Affects every picomatch release up to 4.0.7, the newest, so no fixed version exists. Reached only through build tooling (@angular/build, vite, sass via @parcel/watcher); `npm audit --omit=dev` is clean, so nothing in the served bundle is affected.",
-      "added": "2026-11-18",
-      "review_by": "2026-12-18"
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "reason": "Excessive CPU use in removeSubsets() on deeply nested or wide documents. Fixed in domutils 4.1.0; the 3.x line ends at the affected 3.2.2, and css-select@6 requires ^3.2.2, so no fixed version is installable without a major (npm offers @angular/build@22, a major Angular bump). Reached only through build tooling (@angular/build -> beasties -> css-select/htmlparser2, the CSS-inlining step); `npm audit --omit=dev` is clean, so nothing in the served bundle is affected.",
+      "added": "2026-12-28",
+      "review_by": "2027-01-28"
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "reason": "Nested feed items multiply media objects in getFeed(). Same package, chain and fix situation as GHSA-42h4-gpjh-8xhf, and getFeed() is RSS/Atom parsing the build never calls at all.",
+      "added": "2026-12-28",
+      "review_by": "2027-01-28"
     }
   ]
 }
